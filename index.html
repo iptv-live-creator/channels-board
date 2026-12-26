@@ -1,104 +1,123 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0c0f"><title>لوحة القنوات</title><style>
-:root{--bg:#0a0c0f;--card:#12161b;--card2:#161b21;--line:#222a33;--tx:#e9eef4;--tx2:#98a4b2;--tx3:#6a7683;--ok:#4ade80;--warn:#e5b74d;--bad:#f87171;--acc:#5aa9ff}
+:root{--bg:#0a0c0f;--card:#12161b;--line:#222a33;--tx:#e9eef4;--tx2:#98a4b2;--tx3:#6a7683;--ok:#4ade80;--warn:#e5b74d;--bad:#f87171;--acc:#5aa9ff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.6}
-.wrap{max-width:560px;margin:0 auto;padding:16px 14px 48px}
-h1{font-size:21px;margin:0 0 2px}
-.sub{color:var(--tx3);font-size:12px}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.kpi .n{font-size:19px;font-weight:700;margin-top:2px}
-.kpi .l{font-size:11.5px;color:var(--tx3)}
-h2{font-size:15px;margin:22px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
-h2 .s{font-size:11px;color:var(--tx3);font-weight:400}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 13px;margin-bottom:10px}
-.ch{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px;margin-bottom:6px}
-.ch .c{font-size:11px;color:var(--tx3);font-weight:400}
-.vrow{padding:8px 0;border-top:1px solid var(--line)}
-.vrow:first-of-type{border-top:0}
-.vt{font-size:13.5px;line-height:1.45}
-.vt a{color:var(--tx);text-decoration:none}
-.vm{display:flex;flex-wrap:wrap;gap:8px;font-size:11.5px;color:var(--tx3);margin-top:3px}
-.vm b{color:var(--tx2);font-weight:600}
-.na{color:var(--tx3);font-weight:400}
-.slot{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
-.slot:first-of-type{border-top:0}
-.slot .tm{color:var(--warn);font-weight:700;font-size:12px;min-width:96px}
-.slot .nt{font-size:10.5px;color:var(--tx3);margin-inline-start:6px}
-ul.wait{list-style:none;margin:0;padding:0}
-ul.wait li{display:flex;gap:9px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
-ul.wait li:first-child{border-top:0}
-ul.wait .dot{width:7px;height:7px;border-radius:50%;background:var(--warn);margin-top:8px;flex:0 0 7px}
-ul.wait .when{display:block;font-size:10.5px;color:var(--tx3);margin-top:2px}
-table{width:100%;border-collapse:collapse;font-size:12.5px}
-th,td{text-align:right;padding:7px 4px;border-top:1px solid var(--line)}
-th{color:var(--tx3);font-weight:600;font-size:11px;border-top:0}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.65}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:20px;margin:0}
+.sub{color:var(--tx3);font-size:11.5px}
+h2{font-size:14px;margin:22px 0 8px;color:var(--tx2);font-weight:700;display:flex;justify-content:space-between}
+h2 .s{font-size:10.5px;color:var(--tx3);font-weight:400}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:9px}
+.ch{font-weight:700;font-size:15px;margin-bottom:5px}
+.nx{font-size:12px;color:var(--warn);line-height:1.55}
+.dg{font-size:12.5px;color:var(--tx);margin-top:6px;line-height:1.6}
+.dg b{color:var(--acc);font-weight:600}
+.miss{font-size:10.5px;color:var(--tx3);margin-top:3px}.muse{font-size:12px;color:var(--tx2);margin-top:6px;padding-inline-start:8px;border-inline-start:2px solid var(--line);line-height:1.6}
+.slot{display:flex;gap:9px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line);font-size:12.5px}
+.slot:first-child{border-top:0}
+.slot .tm{color:var(--warn);font-weight:700;font-size:11.5px;min-width:92px}
+.slot .chp{color:var(--tx3);font-size:10.5px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:right;padding:6px 4px;border-top:1px solid var(--line)}
+th{color:var(--tx3);font-weight:600;font-size:10.5px;border-top:0}
 td.p{color:var(--tx2)}
-td.a{font-weight:700}
 .good{color:var(--ok)}.over{color:var(--acc)}.under{color:var(--bad)}
-.empty{color:var(--tx3);font-size:12.5px}
-.wk{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
-.wk:first-of-type{border-top:0}.slab{font-size:11px;color:var(--tx3);margin:10px 0 2px}
-.wk .v{color:var(--tx2);font-size:12px}
-footer{margin-top:26px;color:var(--tx3);font-size:11px;line-height:1.7;text-align:center}
+ul.wait{list-style:none;margin:0;padding:0}
+ul.wait li{display:flex;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+ul.wait li:first-child{border-top:0}
+ul.wait .dot{width:6px;height:6px;border-radius:50%;background:var(--warn);margin-top:8px;flex:0 0 6px}
+ul.wait .when{display:block;font-size:10px;color:var(--tx3)}
+.raw{font-size:11px;color:var(--tx3);line-height:1.9}
+.raw b{color:var(--tx2);font-weight:600}
+.vr{font-size:11px;color:var(--tx3);padding:2px 0}
+.vr a{color:var(--tx3)}
+footer{margin-top:22px;color:var(--tx3);font-size:10.5px;line-height:1.7;text-align:center}
 </style></head><body><div class="wrap">
-<h1>لوحة القنوات</h1><div class="sub">آخر تحديث: ٢٥/١٢ · ٩:٥٥ م</div>
-<div class="kpis">
-<div class="kpi"><div class="l">نزل النهاردة</div><div class="n">٦ فيديو</div></div>
-<div class="kpi"><div class="l">مشاهدات النهاردة</div><div class="n">٢٤٥٣</div></div>
-<div class="kpi"><div class="l">مستني منك</div><div class="n">٢ بند</div></div>
-<div class="kpi"><div class="l">مشاهدات آخر ٧ أيام (اللي اتقرا)</div><div class="n">٢٥٠١٢</div></div>
+<h1>لوحة القنوات</h1><div class="sub">آخر تحديث: ٢٥/١٢ · ١١:٢٥ م · أرقام من الصفحات العامة + الاحتفاظ من تقرير المشغّل</div>
+<h2>التعديل الجاي وتشخيص آخر فيديو<span class="s">٤ قنوات</span></h2>
+<div class="card"><div class="ch">بعد الصفارة</div>
+<div class="nx">التعديل الجاي: سؤال جدلي واحد يقسم الجمهور بدل معلومة مقفولة.</div>
+<div class="muse">رأي موس في اللي اتحسن: لسه ما اتطبقش أو ما بانش أثره: فيديو بونو عنوانه سؤال شرح مش سؤال جدلي، ومفيش أساس مقارنة من إمبارح. الحكم مؤجل لأول فيديو بالتعديل.</div>
+<div class="miss">محتاج بيانات أكتر: فيديو على نفس القناة في نفس الميعاد إمبارح للمقارنة، نسبة الاحتفاظ لهذا الفيديو، متوسط مدة المشاهدة</div>
+<div class="muse">رأي موس: محتاج بيانات أكتر: مفيش فيديو نفس الميعاد إمبارح للمقارنة، ومفيش نسبة وقفوا/سحبوا ولا متوسط مدة. اللي يتشاف بس: ٠٫٧ لايك لكل ١٠٠ مشاهدة، أضعف تفاعل نسبي في فيديوهات النهاردة.</div>
 </div>
-<h2>القنوات<span class="s">النهاردة والجايّ</span></h2>
-<div class="card"><div class="ch"><span>بعد الصفارة</span><span class="c">١ نزل النهاردة</span></div>
-<div class="vrow"><div class="vt"><a href="https://www.youtube.com/shorts/pVq0VeWp1Yk" target="_blank" rel="noopener">ليلة بونو: إزاي المغرب طلّع إسبانيا من المونديال؟ | بعد الصفارة</a></div><div class="vm"><span>٢٥/١٢ · ٣:٠٠ م</span><span>مشاهدات <b>٥٦٤</b></span><span>لايكات <b>٣</b></span></div></div>
+<div class="card"><div class="ch">بيشتغل إزاي</div>
+<div class="nx">التعديل الجاي: الموضوع يبقى حاجة في إيد المشاهد أو جسمه، مش حاجة بيقابلها بره. — بيبدأ من فيديو ٢٧/١٢ (الشاشة وبيزا)، مش الماوس والسيفون المجدولين بكرة.</div>
+<div class="muse">رأي موس في اللي اتحسن: التعديل لسه ما بدأش رسميًا، بس أرقام النهاردة بتأيد فرضيته قبل تطبيقه: الموبايل الواقع (جسم/إيد) ١٠٢٢ و٦٢٫٦٪ وقوف، مقابل كارت الباب (برا الإيد) ٢٦٨ و٤١٫٨٪. أول اختبار حقيقي ٢٧/١٢.</div>
+<div class="dg"><b>تشخيص «إزاي الموبايل بيعرف إنه واقع؟ | بيشتغل إ»:</b> الوصول +٣٢٤٪ عن نفس الميعاد إمبارح (١٠٢٢ مقابل ٢٤١)؛ التفاعل أعلى (٠.٩ لايك لكل ١٠٠ مشاهدة مقابل ٠.٠)؛ وقفوا يتفرجوا ٦٢.٦٪.</div>
+<div class="miss">محتاج بيانات أكتر: نسبة الاحتفاظ لفيديو إمبارح، متوسط مدة المشاهدة</div>
+<div class="muse">رأي موس: النجاح في الهوك والموضوع معًا: وقفوا يتفرجوا ٦٢٫٦٪ مقابل ٤١٫٨٪ لكارت الباب، والوصول ١٠٢٢ مقابل ٢٦٨. موضوع في جسم المشاهد وإيده. بس لايكاته النسبية ٠٫٩ لكل ١٠٠ أقل من كارت الباب ٢٫٢ — جذب ناس أكتر، وإعجاب اللي وصلوا أقل نسبيًا.</div>
+<div class="dg"><b>تشخيص «إزاي كارت الباب بيفتح من غير بطارية؟ | ب»:</b> الوصول +١٣٪ عن نفس الميعاد إمبارح (٢٦٨ مقابل ٢٣٨)؛ التفاعل أعلى (٢.٢ لايك لكل ١٠٠ مشاهدة مقابل ١.٧)؛ وقفوا يتفرجوا ٤١.٨٪.</div>
+<div class="miss">محتاج بيانات أكتر: نسبة الاحتفاظ لفيديو إمبارح، متوسط مدة المشاهدة</div>
+<div class="muse">رأي موس: الضعف في أول ثانية مش في المحتوى: ٥٨٫٢٪ سحبوا، ومع ذلك اللي وقفوا عجبهم (٢٫٢ لايك لكل ١٠٠، الأعلى النهاردة). الهوك مش بيوقف، واللي بيوقف بيكمل راضي.</div>
 </div>
-<div class="card"><div class="ch"><span>بيشتغل إزاي</span><span class="c">٢ نزل النهاردة</span></div>
-<div class="vrow"><div class="vt"><a href="https://www.youtube.com/shorts/nwG4kCY51qo" target="_blank" rel="noopener">إزاي الموبايل بيعرف إنه واقع؟ | بيشتغل إزاي</a></div><div class="vm"><span>٢٥/١٢ · ٦:٠٠ م</span><span>مشاهدات <b>٤٣١</b></span><span>لايكات <b>٥</b></span></div></div>
-<div class="vrow"><div class="vt"><a href="https://www.youtube.com/shorts/vE4366jq3BE" target="_blank" rel="noopener">إزاي كارت الباب بيفتح من غير بطارية؟ | بيشتغل إزاي</a></div><div class="vm"><span>٢٥/١٢ · ١٠:٠٠ ص</span><span>مشاهدات <b>٢٦٨</b></span><span>لايكات <b>٦</b></span></div></div>
-<div class="slab">الجايّ</div>
-<div class="slot"><span class="tm">٢٦/١٢ · ١٠:٠٠ ص</span><div>إزاي الماوس الضوئي بيعرف إنك حرّكته؟<span class="nt"></span></div></div>
-<div class="slot"><span class="tm">٢٦/١٢ · ٦:٠٠ م</span><div>إزاي السيفون بيسحب المية من غير مضخة؟<span class="nt"></span></div></div>
-<div class="slot"><span class="tm">٢٧/١٢ · ١٠:٠٠ ص</span><div>إزاي الشاشة بتعرض الصورة؟<span class="nt"></span></div></div>
-<div class="slot"><span class="tm">٢٧/١٢ · ٦:٠٠ م</span><div>كيف شالوا ٧٠ طن طين من تحت برج بيزا؟<span class="nt"></span></div></div>
-<div class="slot"><span class="tm">٢٨/١٢ · ١٠:٠٠ ص</span><div>إزاي السحاب بيقفل؟<span class="nt"></span></div></div>
-<div class="slot"><span class="tm">٢٨/١٢ · ٦:٠٠ م</span><div>إزاي الميكروفون بيلغي صوت المروحة؟<span class="nt"></span></div></div>
-<div class="slot"><span class="tm">٢٩/١٢ · ١٠:٠٠ ص</span><div>إزاي الشمعة بتشتغل من غير كهربا؟<span class="nt"></span></div></div>
-<div class="slot"><span class="tm">٢٩/١٢ · ٦:٠٠ م</span><div>إزاي الساعة بتقيس نبضك من غير سلك؟<span class="nt"></span></div></div>
-<div class="slot"><span class="tm">٣٠/١٢ · ١٠:٠٠ ص</span><div>إزاي جهاز الدخان بيشم الدخان من غير أنف؟<span class="nt"></span></div></div>
-<div class="slot"><span class="tm">٣٠/١٢ · ٦:٠٠ م</span><div>إزاي الفيلكرو بيمسك من غير لاصق؟<span class="nt"></span></div></div>
-<div class="slot"><span class="tm">٣١/١٢ · ١٠:٠٠ ص</span><div>إزاي المكنسة بتشفط؟<span class="nt"></span></div></div>
-<div class="slot"><span class="tm">٣١/١٢ · ٦:٠٠ م</span><div>إزاي الفلاش بيضيء في لحظة؟<span class="nt"></span></div></div>
-<div class="slot"><span class="tm">١/١ · ١٠:٠٠ ص</span><div>إزاي الطابعة الليزر بتحط الحبر على الورق؟<span class="nt"></span></div></div>
-<div class="slot"><span class="tm">١/١ · ٦:٠٠ م</span><div>إزاي الكاميرا بتثبّت الصورة؟<span class="nt"></span></div></div>
-<div class="slot"><span class="tm">٢/١ · ١٠:٠٠ ص</span><div>إزاي حساس الحركة بيشغّل النور؟<span class="nt"></span></div></div>
+<div class="card"><div class="ch">ورق بيحكي</div>
+<div class="nx">التعديل الجاي: الافتتاح مشهد لحظة محددة من حياة الشخص، مش اسمه وتاريخه. — السادات ٢٧/١٢.</div>
+<div class="muse">رأي موس في اللي اتحسن: لسه ما اتطبقش. وعنوان عبد الناصر أصلًا فيه لحظة محددة (مات الساعة ٦:١٥) ومع ذلك الوصول −٣٦٪، فاللحظة في العنوان لوحدها مش ضمان — الاختبار الحقيقي فيديو السادات وافتتاحيته البصرية.</div>
+<div class="dg"><b>تشخيص «عبد الناصر مات الساعة ٦:١٥ — بعد ما وقّف»:</b> الوصول −٣٦٪ عن نفس الميعاد إمبارح (١٢٥٥ مقابل ١٩٧٥)؛ التفاعل أعلى (١.٤ لايك لكل ١٠٠ مشاهدة مقابل ١.٠).</div>
+<div class="miss">محتاج بيانات أكتر: نسبة الاحتفاظ لهذا الفيديو، متوسط مدة المشاهدة</div>
+<div class="muse">رأي موس: الوصول أضعف من أم كلثوم إمبارح (١٢٥٥ مقابل ١٩٧٥)، بس تفاعل اللي وصلوا أعلى (١٫٤ مقابل ١٫٠). المشكلة في الجذب مش في رضا المشاهد. ومقارنة شخصيتين مختلفتين في يومين متتاليين مش مقارنة نظيفة — محتاج نسبة وقفوا/سحبوا.</div>
 </div>
-<div class="card"><div class="ch"><span>ورق بيحكي</span><span class="c">١ نزل النهاردة</span></div>
-<div class="vrow"><div class="vt"><a href="https://www.youtube.com/shorts/qJvu6OqMBeM" target="_blank" rel="noopener">عبد الناصر مات الساعة ٦:١٥ — بعد ما وقّف حرب | ورق بيحكي</a></div><div class="vm"><span>٢٥/١٢ · ٣:٠٠ م</span><span>مشاهدات <b>١٠٧٦</b></span><span>لايكات <b>١٦</b></span></div></div>
+<div class="card"><div class="ch">برا السطر</div>
+<div class="nx">التعديل الجاي: فيديو واحد في السلوت — مفيش طويل مع شورت في نفس المعاد.</div>
+<div class="muse">رأي موس في اللي اتحسن: التعديل ما اتنفذش النهاردة: فيديوهين في سلوت ٦م واحد، والنتيجة ٢٤٣ مقابل ٢. دي أقوى إشارة في أرقام النهاردة كلها لصالح التعديل — المشكلة إن القاعدة ما اتطبقتش.</div>
+<div class="dg"><b>تشخيص «الموبايل وقع في الماية… ٥ ثواني بتفرق بي»:</b> الوصول +٣٠٪ عن نفس الميعاد إمبارح (٢٤٣ مقابل ١٨٧)؛ التفاعل زي (٢.١ لايك لكل ١٠٠ مشاهدة مقابل ٢.١)؛ وقفوا يتفرجوا ٣٦.٦٪.</div>
+<div class="miss">محتاج بيانات أكتر: نسبة الاحتفاظ لفيديو إمبارح، متوسط مدة المشاهدة</div>
+<div class="muse">رأي موس: نمو رغم هوك ضعيف: ٦٣٫٤٪ سحبوا، أضعف نسبة وقوف النهاردة، ومع ذلك الوصول أعلى من إمبارح والتفاعل ثابت ٢٫١. الموضوع بيجيب ناس، وأول ثانية بتخسر أغلبهم.</div>
+<div class="dg"><b>تشخيص «٣٠ يوم من غير مية | بيت استعد وبيت لأ»:</b> الوصول −٩٩٪ عن نفس الميعاد إمبارح (٢ مقابل ١٨٧)؛ التفاعل أوطى (٠.٠ لايك لكل ١٠٠ مشاهدة مقابل ٢.١).</div>
+<div class="miss">محتاج بيانات أكتر: نسبة الاحتفاظ لهذا الفيديو، متوسط مدة المشاهدة</div>
+<div class="muse">رأي موس: ده مش ضعف محتوى، ده غياب توزيع: مشاهدتين و٠ لايك في نفس السلوت اللي الفيديو التاني جاب فيه ٢٤٣. فيديوهين في ميعاد واحد على قناة صغيرة بيقسموا الدفع. محتاج بيانات أكتر: مرات الظهور ونسبة النقر عشان نعرف اتعرض أصلًا ولا لأ.</div>
 </div>
-<div class="card"><div class="ch"><span>برا السطر</span><span class="c">٢ نزل النهاردة</span></div>
-<div class="vrow"><div class="vt"><a href="https://www.youtube.com/shorts/q3h0uMIbjTE" target="_blank" rel="noopener">الموبايل وقع في الماية… ٥ ثواني بتفرق بينه وبين إنه يعيش | برا السطر</a></div><div class="vm"><span>٢٥/١٢ · ٦:٠٠ م</span><span>مشاهدات <b>١١٢</b></span><span>لايكات <b>٤</b></span></div></div>
-<div class="vrow"><div class="vt"><a href="https://www.youtube.com/shorts/sfToqmce-so" target="_blank" rel="noopener">٣٠ يوم من غير مية | بيت استعد وبيت لأ</a></div><div class="vm"><span>٢٥/١٢ · ٦:٠٠ م</span><span>مشاهدات <b>٢</b></span><span>لايكات <b>٠</b></span></div></div>
+<h2>الطريق للهدف<span class="s">١٠٠٠ مشترك + ١٠ ملايين شورتس/٩٠ يوم</span></h2><div class="card"><div class="raw">
+<div style="margin-bottom:8px">المطلوب أسبوعيًا لحد ٢٥/٣/٢٠٢٧: <b>٧٧٧٧٧٨ مشاهدة</b> (١٠ ملايين ÷ ١٣ أسبوع).</div>
+<div style="margin-bottom:6px"><b>بعد الصفارة</b> — مشتركين: ٣٣٨ (فاضل ٦٦٢ للـ١٠٠٠) · شورتس ٩٠ يوم: مش متاح (ستوديو)<br>إحنا على ٢٤٦٨ مشاهدة/أسبوع (آخر ٧ أيام)، يعني الفرق ٣١٥× عن المطلوب</div>
+<div style="margin-bottom:6px"><b>بيشتغل إزاي</b> — مشتركين: ٣٦ (فاضل ٩٦٤ للـ١٠٠٠) · شورتس ٩٠ يوم: مش متاح (ستوديو)<br>إحنا على ١٠٩١١ مشاهدة/أسبوع (آخر ٧ أيام)، يعني الفرق ٧١× عن المطلوب</div>
+<div style="margin-bottom:6px"><b>ورق بيحكي</b> — مشتركين: ٤٨ (فاضل ٩٥٢ للـ١٠٠٠) · شورتس ٩٠ يوم: مش متاح (ستوديو)<br>إحنا على ٩٦٣٢ مشاهدة/أسبوع (آخر ٧ أيام)، يعني الفرق ٨١× عن المطلوب</div>
+<div style="margin-bottom:6px"><b>برا السطر</b> — مشتركين: ٦١ (فاضل ٩٣٩ للـ١٠٠٠) · شورتس ٩٠ يوم: مش متاح (ستوديو)<br>إحنا على ٣٠٩٦ مشاهدة/أسبوع (آخر ٧ أيام)، يعني الفرق ٢٥١× عن المطلوب</div>
+</div><div class="muse">رأي موس: المطلوب أسبوعيًا ٧٧٧٬٧٩٨ مشاهدة، ومجموع آخر ٧ أيام للقنوات الأربع حوالي ٢٦ ألف، والمشتركين ٣٣٨/٣٦/٤٨/٦١ مقابل ١٠٠٠. الفجوة مش فجوة تحسين تدريجي، دي فجوة حجم: الهدف ده مش هيتقفل بتعديلات هوك وسلوت، محتاج فيديو أو اتنين يضربوا برا حجم القناة الحالي.</div><div class="miss">المشتركين مقروئين من صفحة كل قناة العامة من غير تسجيل دخول. مشاهدات ٩٠ يوم محتاجة ستوديو، فمفيش حساب للفرق الفعلي عن الشرط من غيرها.</div></div>
+<h2>الجدول الجاي<span class="s">١٥ فيديو · لحد ٢/١</span></h2><div class="card">
+<div class="slot"><span class="tm">٢٦/١٢ · ١٠:٠٠ ص</span><div>إزاي الماوس الضوئي بيعرف إنك حرّكته؟ <span class="chp">بيشتغل إزاي</span></div></div>
+<div class="slot"><span class="tm">٢٦/١٢ · ٦:٠٠ م</span><div>إزاي السيفون بيسحب المية من غير مضخة؟ <span class="chp">بيشتغل إزاي</span></div></div>
+<div class="slot"><span class="tm">٢٧/١٢ · ١٠:٠٠ ص</span><div>إزاي الشاشة بتعرض الصورة؟ <span class="chp">بيشتغل إزاي</span></div></div>
+<div class="slot"><span class="tm">٢٧/١٢ · ٦:٠٠ م</span><div>كيف شالوا ٧٠ طن طين من تحت برج بيزا؟ <span class="chp">بيشتغل إزاي</span></div></div>
+<div class="slot"><span class="tm">٢٨/١٢ · ١٠:٠٠ ص</span><div>إزاي السحاب بيقفل؟ <span class="chp">بيشتغل إزاي</span></div></div>
+<div class="slot"><span class="tm">٢٨/١٢ · ٦:٠٠ م</span><div>إزاي الميكروفون بيلغي صوت المروحة؟ <span class="chp">بيشتغل إزاي</span></div></div>
+<div class="slot"><span class="tm">٢٩/١٢ · ١٠:٠٠ ص</span><div>إزاي الشمعة بتشتغل من غير كهربا؟ <span class="chp">بيشتغل إزاي</span></div></div>
+<div class="slot"><span class="tm">٢٩/١٢ · ٦:٠٠ م</span><div>إزاي الساعة بتقيس نبضك من غير سلك؟ <span class="chp">بيشتغل إزاي</span></div></div>
+<div class="slot"><span class="tm">٣٠/١٢ · ١٠:٠٠ ص</span><div>إزاي جهاز الدخان بيشم الدخان من غير أنف؟ <span class="chp">بيشتغل إزاي</span></div></div>
+<div class="slot"><span class="tm">٣٠/١٢ · ٦:٠٠ م</span><div>إزاي الفيلكرو بيمسك من غير لاصق؟ <span class="chp">بيشتغل إزاي</span></div></div>
+<div class="slot"><span class="tm">٣١/١٢ · ١٠:٠٠ ص</span><div>إزاي المكنسة بتشفط؟ <span class="chp">بيشتغل إزاي</span></div></div>
+<div class="slot"><span class="tm">٣١/١٢ · ٦:٠٠ م</span><div>إزاي الفلاش بيضيء في لحظة؟ <span class="chp">بيشتغل إزاي</span></div></div>
+<div class="slot"><span class="tm">١/١ · ١٠:٠٠ ص</span><div>إزاي الطابعة الليزر بتحط الحبر على الورق؟ <span class="chp">بيشتغل إزاي</span></div></div>
+<div class="slot"><span class="tm">١/١ · ٦:٠٠ م</span><div>إزاي الكاميرا بتثبّت الصورة؟ <span class="chp">بيشتغل إزاي</span></div></div>
+<div class="slot"><span class="tm">٢/١ · ١٠:٠٠ ص</span><div>إزاي حساس الحركة بيشغّل النور؟ <span class="chp">بيشتغل إزاي</span></div></div>
 </div>
+<h2>المنافسين<span class="s">أسبوعي من محرك الطلب</span></h2><div class="card"><div class="miss">المكان جاهز — أول تغذية من محرك الطلب تيجي الجمعة، وبعدها كل أسبوع: أعلى ٣ فيديوهات عند المنافسين على نفس الموضوع، أرقامهم، والفرق عن أحدث فيديو عندنا.</div></div>
+<h2>توقع مقابل حقيقي<span class="s">توقعنا مش أرقام يوتيوب</span></h2><div class="card"><table>
+<tr><th>الفيديو</th><th>توقعنا</th><th>الحقيقي</th><th>الموقف</th></tr>
+<tr><td>الدهب اللي في إيدك جاي منين</td><td class="p">٢٥٠–٦٠٠ في أول ٧ أيام</td><td>—</td><td>مش على اللوحة</td></tr>
+<tr><td>إزاي اخترع الإنسان الكمبيوتر؟</td><td class="p">٣٥٠–٨٠٠ في أول ٧ أيام</td><td>١٠١٢</td><td class="over">فوق</td></tr>
+<tr><td>١٣ هدف في مونديال واحد | فونتي</td><td class="p">٤٠–١٥٠</td><td>١٠٤</td><td class="good">في المدى</td></tr>
+<tr><td>إزاي التلاجة بتبرّد من غير ما </td><td class="p">٨٠٠–١٣٠٠</td><td>١٠١١</td><td class="good">في المدى</td></tr>
+<tr><td>القلم الجاف</td><td class="p">٥٠٠–١٠٠٠</td><td>—</td><td>مش على اللوحة</td></tr>
+</table></div>
 <h2>مستني منك<span class="s">٢ بند</span></h2><div class="card"><ul class="wait">
 <li><span class="dot"></span><span>حساب Magic Hour المجاني للـlip-sync في الكارتون<span class="when">٢٤/١٢ · ٥:١٣ م</span></span></li>
 <li><span class="dot"></span><span>الـ٧ أسئلة في آخر صفحة من PDF الاتفاقات<span class="when">٢٤/١٢ · ١٠:١١ م</span></span></li>
 </ul></div>
-<h2>توقع مقابل حقيقي<span class="s">التوقع رقمنا مش رقم يوتيوب</span></h2><div class="card"><table>
-<tr><th>الفيديو</th><th>توقعنا</th><th>الحقيقي</th><th>الموقف</th></tr>
-<tr><td>الدهب اللي في إيدك جاي منين</td><td class="p">٢٥٠–٦٠٠ في أول ٧ أيام</td><td class="a">—</td><td>مش على اللوحة</td></tr>
-<tr><td>إزاي اخترع الإنسان الكمبيوتر؟</td><td class="p">٣٥٠–٨٠٠ في أول ٧ أيام</td><td class="a">١٠١٢</td><td class="over">فوق</td></tr>
-<tr><td>١٣ هدف في مونديال واحد | فونتين ١٩</td><td class="p">٤٠–١٥٠</td><td class="a">١٠٤</td><td class="good">في المدى</td></tr>
-<tr><td>إزاي التلاجة بتبرّد من غير ما تصنع</td><td class="p">٨٠٠–١٣٠٠</td><td class="a">١٠١١</td><td class="good">في المدى</td></tr>
-<tr><td>القلم الجاف</td><td class="p">٥٠٠–١٠٠٠</td><td class="a">—</td><td>مش على اللوحة</td></tr>
-</table><div class="empty" style="margin-top:8px">التوقعات اللي اتكتبت قبل النشر بس. اللي ملهوش توقع مكتوب مش بيتحسب.</div></div>
-<h2>آخر ٧ أيام<span class="s">١٩–٢٥/١٢</span></h2><div class="card">
-<div class="wk"><span>بعد الصفارة</span><span class="v">١٠ فيديو · ٢٤٥٤ مشاهدة · ٤٥ لايك</span></div>
-<div class="wk"><span>بيشتغل إزاي</span><span class="v">١٣ فيديو · ١٠٢٩٧ مشاهدة · ١٠٣ لايك</span></div>
-<div class="wk"><span>ورق بيحكي</span><span class="v">٨ فيديو · ٩٣٠٣ مشاهدة · ١٢٩ لايك</span></div>
-<div class="wk"><span>برا السطر</span><span class="v">٦ فيديو · ٢٩٥٨ مشاهدة · ٤٩ لايك</span></div>
-</div>
-<footer>المشاهدات واللايكات من الصفحات العامة لقنوات يوتيوب.<br>أي رقم مش مقروء مكتوب «مش متاح»، والتوقعات أرقامنا قبل النشر مش أرقام يوتيوب.</footer>
+<h2>الأرقام الخام<span class="s">٢٥/١٢ · ١١:٢٥ م</span></h2><div class="card"><div class="raw">
+<div><b>بعد الصفارة</b> — النهاردة: ١ فيديو · ٥٧٧ مشاهدة · ٤ لايك · آخر ٧ أيام: ١٠ فيديو · ٢٤٦٨ مشاهدة · ٤٦ لايك</div>
+<div class="vr">· ٣:٠٠ م · <a href="https://www.youtube.com/shorts/pVq0VeWp1Yk" target="_blank" rel="noopener">ليلة بونو: إزاي المغرب طلّع إسبانيا من المونديال؟ | بعد الصفارة</a> — ٥٧٧ مشاهدة · ٤ لايك</div>
+<div><b>بيشتغل إزاي</b> — النهاردة: ٢ فيديو · ١٢٩٠ مشاهدة · ١٥ لايك · آخر ٧ أيام: ١٣ فيديو · ١٠٩١١ مشاهدة · ١٠٧ لايك</div>
+<div class="vr">· ٦:٠٠ م · <a href="https://www.youtube.com/shorts/nwG4kCY51qo" target="_blank" rel="noopener">إزاي الموبايل بيعرف إنه واقع؟ | بيشتغل إزاي</a> — ١٠٢٢ مشاهدة · ٩ لايك</div>
+<div class="vr">· ١٠:٠٠ ص · <a href="https://www.youtube.com/shorts/vE4366jq3BE" target="_blank" rel="noopener">إزاي كارت الباب بيفتح من غير بطارية؟ | بيشتغل إزاي</a> — ٢٦٨ مشاهدة · ٦ لايك</div>
+<div><b>ورق بيحكي</b> — النهاردة: ١ فيديو · ١٢٥٥ مشاهدة · ١٧ لايك · آخر ٧ أيام: ٨ فيديو · ٩٦٣٢ مشاهدة · ١٣١ لايك</div>
+<div class="vr">· ٣:٠٠ م · <a href="https://www.youtube.com/shorts/qJvu6OqMBeM" target="_blank" rel="noopener">عبد الناصر مات الساعة ٦:١٥ — بعد ما وقّف حرب | ورق بيحكي</a> — ١٢٥٥ مشاهدة · ١٧ لايك</div>
+<div><b>برا السطر</b> — النهاردة: ٢ فيديو · ٢٤٥ مشاهدة · ٥ لايك · آخر ٧ أيام: ٦ فيديو · ٣٠٩٦ مشاهدة · ٥٠ لايك</div>
+<div class="vr">· ٦:٠٠ م · <a href="https://www.youtube.com/shorts/q3h0uMIbjTE" target="_blank" rel="noopener">الموبايل وقع في الماية… ٥ ثواني بتفرق بينه وبين إنه يعيش | برا السطر</a> — ٢٤٣ مشاهدة · ٥ لايك</div>
+<div class="vr">· ٦:٠٠ م · <a href="https://www.youtube.com/shorts/sfToqmce-so" target="_blank" rel="noopener">٣٠ يوم من غير مية | بيت استعد وبيت لأ</a> — ٢ مشاهدة · ٠ لايك</div>
+</div></div>
+<footer>المشاهدات واللايكات من الصفحات العامة لقنوات يوتيوب. أرقام «وقفوا يتفرجوا» من تقرير ستوديو المشغّل. متوسط مدة المشاهدة مش متاح. التوقعات أرقامنا قبل النشر.</footer>
 </div></body></html>
