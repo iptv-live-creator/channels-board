@@ -47,7 +47,7 @@ footer{margin-top:22px;color:var(--tx3);font-size:10.5px;line-height:1.7;text-al
 <div class="card">
 <div class="ch" id="ug-state" style="margin:0 0 4px">…</div>
 <div class="slot"><span class="tm">بينتهي</span><span id="ug-exp">…</span></div>
-<div class="slot"><span class="tm">آخر تجديد</span><span id="ug-renew">…</span></div>
+<div class="slot"><span class="tm" id="ug-renew-lbl">آخر تجديد</span><span id="ug-renew">…</span></div>
 <div class="miss" id="ug-note"></div>
 </div>
 <script>
@@ -69,10 +69,9 @@ else if(live&&j.active===false){setState("مش نشط","var(--bad)","●");}
 else if(j.kv_stale===true){setState("البيانات مش محدّثة","var(--warn)","●");}
 else{setState("مش معروف","var(--tx3)","");}
 var exp=fmt(j.expires_at);el("ug-exp").textContent=exp||"مش معروف";
-var lr=fmt(j.last_renewed_at);var est=fmt(j.renewed_est);
-if(lr&&j.kv_stale!==true){el("ug-renew").textContent=lr;}
-else if(est){el("ug-renew").textContent="≈ "+est;}
-else{el("ug-renew").textContent=lr||"مش معروف";}
+var lr=fmt(j.last_renewed_at);var chk=fmt(j.checked_at);
+if(lr&&j.kv_stale!==true){el("ug-renew-lbl").textContent="آخر تجديد";el("ug-renew").textContent=lr;}
+else{el("ug-renew-lbl").textContent="آخر فحص";el("ug-renew").textContent=chk||"مش معروف";}
 el("ug-src").textContent=live?"متحقق من سيرفر ugeen":"من السجل";
 if(live){el("ug-note").textContent="الحالة والانتهاء مقروءين من سيرفر ugeen دلوقتي"+(fmt(j.checked_at)?" · "+fmt(j.checked_at):"")+".";}
 else if(j.kv_stale===true){el("ug-note").textContent="آخر تحديث للسجل أقدم من ٢٦ ساعة — مش بنعرض الحالة كأنها مؤكدة.";}
