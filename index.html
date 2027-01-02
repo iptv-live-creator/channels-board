@@ -45,10 +45,7 @@ footer{margin-top:22px;color:var(--tx3);font-size:10.5px;line-height:1.7;text-al
 <h1>لوحة القنوات</h1><div class="sub">آخر تحديث: ١/١ · ١٠:١٥ م · أرقام الفيديو من الصفحات العامة + الاحتفاظ والأسبوع من ستوديو المشغّل</div>
 <h2>اشتراك ugeen<span class="s" id="ug-src"></span></h2>
 <div class="card">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-<div class="ch" id="ug-state" style="margin:0">…</div>
-<div id="ug-dot" style="font-size:12px;line-height:1"></div>
-</div>
+<div class="ch" id="ug-state" style="margin:0 0 4px">…</div>
 <div class="slot"><span class="tm">بينتهي</span><span id="ug-exp">…</span></div>
 <div class="slot"><span class="tm">آخر تجديد</span><span id="ug-renew">…</span></div>
 <div class="miss" id="ug-note"></div>
@@ -59,7 +56,7 @@ var API="https://ugeen-status.dodgood9.workers.dev/";
 function el(id){return document.getElementById(id);}
 function fmt(iso){if(!iso)return null;var d=new Date(iso);if(isNaN(d.getTime()))return null;
 try{return d.toLocaleString("ar-EG",{timeZone:"Africa/Cairo",day:"numeric",month:"long",year:"numeric",hour:"numeric",minute:"2-digit"});}catch(e){return d.toLocaleString();}}
-function setState(txt,color,dot){var s=el("ug-state");s.textContent=txt;s.style.color=color;var b=el("ug-dot");b.textContent=dot||"";b.style.color=color;}
+function setState(txt,color,dot){var s=el("ug-state");s.textContent=(dot?dot+" ":"")+txt;s.style.color=color;}
 function unknown(msg){setState("مش معروف","var(--tx3)","");el("ug-exp").textContent="مش معروف";el("ug-renew").textContent="مش معروف";el("ug-note").textContent=msg||"";el("ug-src").textContent="";}
 async function run(){
 try{
